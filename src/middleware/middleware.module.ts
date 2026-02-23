@@ -1,6 +1,9 @@
 import { Module } from '@nestjs/common'
 import { ThrottlerModule } from '@nestjs/throttler'
 
+import { LoggingMiddleware } from '@/middleware/logging/logging.middleware'
+
+
 @Module({
   imports: [
     ThrottlerModule.forRoot([
@@ -10,6 +13,6 @@ import { ThrottlerModule } from '@nestjs/throttler'
       },
     ]),
   ],
-  providers: [],
+  providers: [LoggingMiddleware],
 })
 export class MiddlewareModule {}
